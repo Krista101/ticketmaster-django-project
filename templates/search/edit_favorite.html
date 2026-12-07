@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container-fluid bg-dark py-2">
+    <h1 class="text-white text-center">Edit Favorite Events</h1>
+</div>
+
+<div class="container mt-4">
+    <form method="POST">
+        {% csrf_token %}
+
+        <ul>
+            {{ form.as_ul }}
+        </ul>
+
+
+        <button type="submit" class="btn btn-success">SAVE</button>
+
+        <a href="{% url 'favorites_list' %}" class="btn btn-secondary">CANCEL</a>
+    </form>
+</div>
+{% endblock %}

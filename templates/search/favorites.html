@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container-fluid bg-dark py-2">
+    <h1 class="text-white text-center">Favorite Events</h1>
+    <div class="text-center">
+        <a href="{% url 'search' %}" class="btn btn-outline-info">HOME</a>
+    </div>
+</div>
+
+<div class="container mt-3" id="cardContainer" data-bs-theme="light">
+    <div class="row justify-content-center">
+        {% if favorites %}
+            {% for favorite in favorites %}
+            <div class="col-12 pt-3">
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h2 class="card-title">{{ favorite.event_name }}</h2>
+
+                        <h5>{{ favorite.venue_name }}</h5>
+
+                        <p>{{ favorite.event_date }}</p>
+
+                        <p class="text-primary">My notes: {{ favorite.notes }}</p>
+
+                        <div class="d-flex gap-2">
+                            {% if favorite.event_url %}
+                            <a href="{{ favorite.event_url }}" target="_blank" class="btn btn-outline-primary">Find Tickets</a>
+                            {% endif %}
+
+                            <a href="{% url 'edit_favorite' favorite.id %}" class="btn btn-outline-warning">Make Note</a>
+                            <a href="{% url 'delete_favorite' favorite.id %}" class="btn btn-outline-danger">DELETE</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            {% endfor %}
+
+        {% else %}
+            <div class="col-12 text-center">
+                <h3>No favorites.</h3>
+                <a href="{% url 'search' %}" class="btn btn-primary mt-3">Find events</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

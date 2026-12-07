@@ -1,0 +1,22 @@
+#cardContainer{
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    width: 100%;
+    height: 100%;
+    margin: auto;
+}
+
+#resultCount{
+    color: gray;
+    font-size: x-large;
+}
+
+.card img{
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.dark-mode{
+    background-color: dark;
+}
